@@ -1,4 +1,4 @@
-name: Windows bins
+name: Bins
 on:
   push:
     branches:
@@ -19,6 +19,10 @@ jobs:
           - platform: windows
             os: windows-latest
             os_short: win
+          - platform: linux
+            os: ubuntu-latest
+            os_short: linux
+            container_image: ghcr.io/alliedmodders/build-containers/debian11-clang22:latest
       fail-fast: false
     runs-on: ${{ matrix.os }}
     container:
@@ -85,6 +89,6 @@ jobs:
       - name: Upload package
         uses: actions/upload-artifact@v7
         with:
-          name: sourcemod-tf2-sdk-mods-windows
+          name: sourcemod-tf2-sdk-mods-${{ matrix.platform }}
           path: sourcemod/build/package
           if-no-files-found: error
